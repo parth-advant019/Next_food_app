@@ -5,6 +5,7 @@ import { getMeals } from "@/lib/meals";
 import { Suspense } from "react";
 
 async function Meals() {
+  console.log("Fetching meals");
   const meals = await getMeals();
 
   return <MealsGrid meals={meals} />;
@@ -29,7 +30,7 @@ export default function MealsPage() {
       </header>
       <main className={classes.main}>
         <Suspense
-          fallback={<p className={classes.loading}>Fetching meals...</p>}
+          fallback={<p className={classes.loading}>Fetching meals...!!</p>}
         >
           <Meals />
         </Suspense>
